@@ -46,14 +46,14 @@ INSTALL_MISC="$INSTALL_COMMAND $MISC_DEPS"
 FPGA_DEPS="python3 libftdi-dev"
 
 # These are the development versions (up to date may 2018)
-MAGIC="git clone git://opencircuitdesign.com/magic-8.2"
-GRAYWOLF="git clone https://github.com/rubund/graywolf.git"
-QROUTER="git clone git://opencircuitdesign.com/qrouter-1.4"
-QFLOW="git clone git://opencircuitdesign.com/qflow-1.2"
+MAGIC="git submodule update --init magic-8.2"
+GRAYWOLF="git submodule update --init graywolf"
+QROUTER="git submodule update --init qrouter-1.4"
+QFLOW="git submodule update --init qflow-1.2"
 
 # Common tools for the ASIC and FPGA Flow
-IVERILOG="git clone git://github.com/steveicarus/iverilog.git"
-YOSYS="git clone https://github.com/cliffordwolf/yosys.git"
+IVERILOG="git submodule update --init iverilog"
+YOSYS="git submodule update --init yosys"
 GTKWAVE="svn .. "
 
 # This sources are only for the FPGA Design Flow only:
@@ -80,10 +80,13 @@ downloadCompileAndinstall()
   SOURCE_REPO=$*
 
   #Removes almost everything except the .git extension
-  SOURCEDIR=${SOURCE_REPO##*/}
-
+#  SOURCEDIR=${SOURCE_REPO##*/}
+  echo "\n Prueba de que viene en el argumento\n"
+#  echo $SOURCEDIR
   # Removes the .git "extension" if any
-  SOURCEDIR=${SOURCEDIR%.git}
+#  SOURCEDIR=${SOURCEDIR%.git}
+  SOURCEDIR=${SOURCE_REPO##*--init }
+  echo $SOURCEDIR
 
   # Ask user to choose:
   install=$(i18n_prompt "Choose repositories, sources or skip")
@@ -91,10 +94,12 @@ downloadCompileAndinstall()
       i|I ) echo "$INSTALL_COMMAND $packageName"
                   $INSTALL_COMMAND $packageName;;
       c|C ) i18n_display "Download and compile $1"
-            cd $INSTALLTMP
+            #cd $INSTALLTMP
             echo $SOURCE_REPO
                  $SOURCE_REPO
-            cd $SOURCEDIR
+                 echo "cd $SOURCEDIR"
+                 cd $SOURCEDIR
+
             ### This is needed for iverilog
             if [ -e autoconf.sh ]; then
                 echo "sh autoconf.sh"
@@ -114,7 +119,7 @@ downloadCompileAndinstall()
                   make -j$CORES
             echo "sudo make install";
                   sudo make install
-            cd ../../ ;;
+            cd ../ ;;
       * ) i18n_display "Skipped action";;
   esac
 } # End of downloadCompileAndinstall Function
@@ -239,7 +244,7 @@ downloadCompileAndinstall iverilog $IVERILOG
 ##################################################
 # Install the ASIC flow:
 install_dependencies "ASIC" # build-essentials, gcc, etc
-downloadCompileAndinstall greywolf $GRAYWOLF
+downloadCompileAndinstall graywolf $GRAYWOLF
 downloadCompileAndinstall magic $MAGIC
 downloadCompileAndinstall qrouter $QROUTER
 downloadCompileAndinstall qflow $QFLOW
