@@ -4,3 +4,15 @@
 [submodule "qflow-1.2"]
 	path = qflow-1.2
 	url = git://opencircuitdesign.com/qflow-1.2
+[submodule "magic-8.2"]
+	path = magic-8.2
+	url = git://opencircuitdesign.com/magic-8.2
+[submodule "qrouter-1.4"]
+	path = qrouter-1.4
+	url = git://opencircuitdesign.com/qrouter-1.4
+[submodule "yosys"]
+	path = yosys
+	url = git://github.com/cliffordwolf/yosys.git
+[submodule "iverilog"]
+	path = iverilog
+	url = git://github.com/steveicarus/iverilog.git
