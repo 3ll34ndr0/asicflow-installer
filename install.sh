@@ -50,6 +50,8 @@ MAGIC="git submodule update --init magic-8.2"
 GRAYWOLF="git submodule update --init graywolf"
 QROUTER="git submodule update --init qrouter-1.4"
 QFLOW="git submodule update --init qflow-1.2"
+DFLOWDOC="git submodule update --init dflow-doc"
+
 
 # Common tools for the ASIC and FPGA Flow
 IVERILOG="git submodule update --init iverilog"
@@ -81,9 +83,8 @@ downloadCompileAndinstall()
 
   #Removes almost everything except the .git extension
 #  SOURCEDIR=${SOURCE_REPO##*/}
-  echo "\n Prueba de que viene en el argumento\n"
 #  echo $SOURCEDIR
-  # Removes the .git "extension" if any
+#  Removes the .git "extension" if any
 #  SOURCEDIR=${SOURCEDIR%.git}
   SOURCEDIR=${SOURCE_REPO##*--init }
   echo $SOURCEDIR
@@ -248,6 +249,8 @@ downloadCompileAndinstall graywolf $GRAYWOLF
 downloadCompileAndinstall magic $MAGIC
 downloadCompileAndinstall qrouter $QROUTER
 downloadCompileAndinstall qflow $QFLOW
+downloadCompileAndinstall dflow-doc $DFLOWDOC
+#
 ##################################################
 
 
