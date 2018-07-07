@@ -16,3 +16,6 @@
 [submodule "iverilog"]
 	path = iverilog
 	url = git://github.com/steveicarus/iverilog.git
+[submodule "dflow-doc"]
+	path = dflow-doc
+	url = git://github.com/3ll34ndr0/dflow-doc
