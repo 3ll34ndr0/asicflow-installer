@@ -41,7 +41,7 @@ INSTALLTMP="sources" #TODO: I should also use a bin directory to throw binaries 
 # The next packages are needed in order to build the other software:
 MISC_DEPS="tcsh autoconf gperf build-essential clang bison flex libreadline-dev minisat gawk \
            tcl-dev libffi-dev git mercurial graphviz xdot pkg-config python cmake libx11-dev \
-           tkcon tk-dev git libelf-dev libgsl-dev"
+           tkcon tk-dev git libelf-dev libgsl-dev python3-tk"
 INSTALL_MISC="$INSTALL_COMMAND $MISC_DEPS"
 FPGA_DEPS="python3 libftdi-dev"
 
