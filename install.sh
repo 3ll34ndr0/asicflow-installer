@@ -7,6 +7,9 @@
 # I rewrote the main script and kept the translation functions found in libs and
 # locale directories, with some minor modifications to color the output.
 
+# Reminder: From time to time, remember to run:
+# git submodule update --remote 
+# So it updates all submodules used for this installer.
 #
 cd locale
 source generate_translations.sh
