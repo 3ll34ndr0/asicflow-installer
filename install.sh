@@ -51,7 +51,7 @@ GRAYWOLF="git submodule update --init graywolf"
 QROUTER="git submodule update --init qrouter-1.4"
 QFLOW="git submodule update --init qflow-1.2"
 DFLOWDOC="git submodule update --init dflow-doc"
-
+NETGEN="git submodule update --init netgen-1.5"
 
 # Common tools for the ASIC and FPGA Flow
 IVERILOG="git submodule update --init iverilog"

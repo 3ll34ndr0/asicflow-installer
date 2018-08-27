@@ -19,3 +19,6 @@
 [submodule "dflow-doc"]
 	path = dflow-doc
 	url = https://github.com/3ll34ndr0/dflow-doc
+[submodule "netgen-1.5"]
+	path = netgen-1.5
+	url = git://opencircuitdesign.com/netgen-1.5
