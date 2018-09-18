@@ -9,11 +9,18 @@
 #
 # (Copyleft) D. Cuartielles, 2016, GPLv3
 
+
+# echo -e "\033[30m#######################################################################\n"
+function delimiter {
+  echo -e "\033[30m#######################################################################\n"
+}
+
 ###############################################
 ##
 ## Display some text to stderr
 ## $1 is assumed to be the Message Catalog key
 function i18n_error {
+        delimiter
         echo -e "\e[91m$(gettext -s "$1")\e[39m" >&2
 }
 
@@ -25,6 +32,7 @@ function i18n_error {
 function i18n_display {
         typeset key="$1"
         shift
+        delimiter
         echo -e "\e[92m$(gettext -s "$key") $@\e[39m"
 }
 

@@ -1,5 +1,5 @@
 msgid "Greeting"
-msgstr "Welcome to the automatic installer for the open-fpga tools\nand courseware for Ubuntu/Debian"
+msgstr "Welcome to the automatic installer for a Digital Design Flow"
 msgid "Need to be root"
 msgstr "You need to be root to run this script, try with:\nsudo bash install.sh"
 msgid "Need sudo"

@@ -8,7 +8,7 @@
 # locale directories, with some minor modifications to color the output.
 
 # Reminder: From time to time, remember to run:
-# git submodule update --remote 
+# git submodule update --remote
 # So it updates all submodules used for this installer.
 #
 cd locale
@@ -36,37 +36,9 @@ fi
 INSTALL_COMMAND="sudo apt install"
 # Temporary dir for all sources
 INSTALLTMP="sources" #TODO: I should also use a bin directory to throw binaries there
+# This file imports all source packages urls and names.
+source packages.sh
 
-###############################################################################
-# Tools Configuration Section. All packages and sources are hardcoded
-# in this section.
-###############################################################################
-# The next packages are needed in order to build the other software:
-MISC_DEPS="tcsh autoconf gperf build-essential clang bison flex libreadline-dev minisat gawk \
-           tcl-dev libffi-dev git mercurial graphviz xdot pkg-config python cmake libx11-dev \
-           tkcon tk-dev git libelf-dev libgsl-dev python3-tk"
-INSTALL_MISC="$INSTALL_COMMAND $MISC_DEPS"
-FPGA_DEPS="python3 libftdi-dev"
-
-# These are the development versions (up to date may 2018)
-MAGIC="git submodule update --init magic-8.2"
-GRAYWOLF="git submodule update --init graywolf"
-QROUTER="git submodule update --init qrouter-1.4"
-QFLOW="git submodule update --init qflow-1.2"
-DFLOWDOC="git submodule update --init dflow-doc"
-NETGEN="git submodule update --init netgen-1.5"
-
-# Common tools for the ASIC and FPGA Flow
-IVERILOG="git submodule update --init iverilog"
-YOSYS="git submodule update --init yosys"
-GTKWAVE="svn .. "
-
-# This sources are only for the FPGA Design Flow only:
-ICESTORM="git clone https://github.com/cliffordwolf/icestorm.git"
-ARACHNEPNR="git clone https://github.com/cseed/arachne-pnr.git"
-
-##############################################################################################
-##############################################################################################
 ##############################################################################################
 # Function Definitions Section:
 #@brief It can install directly from the distribution repo or download sources, compile and install
@@ -74,10 +46,8 @@ ARACHNEPNR="git clone https://github.com/cseed/arachne-pnr.git"
 #@param Download command to get the sources
 downloadCompileAndinstall()
 {
-  printf "\n#######################################################################\n\n"
 #  i18n_display "Download, Compile and Install tool:"
   i18n_display "$1" # TODO: Write a brief description in the .po file for every tool
-  printf "\n#######################################################################\n\n"
   packageName=$1
 
   #discard first parameter and keep the rest
@@ -90,7 +60,7 @@ downloadCompileAndinstall()
 #  Removes the .git "extension" if any
 #  SOURCEDIR=${SOURCEDIR%.git}
   SOURCEDIR=${SOURCE_REPO##*--init }
-  echo $SOURCEDIR
+  echo $SOURCEDR
 
   # Ask user to choose:
   install=$(i18n_prompt "Choose repositories, sources or skip")
@@ -138,6 +108,17 @@ function isGettextAvailable ()
                                       }
 }
 
+
+function isInstalled ()
+{
+  command -v $1 >/dev/null 2>&1 || { echo >&2 "Please Install
+                                        the gettext program before.
+                                        Aborting.";
+                                        exit 1;
+                                         }
+}
+
+
 #
 function askSudoPrivileges ()
 {
@@ -152,18 +133,12 @@ function askSudoPrivileges ()
 #       But the first param is the FPGA or ASIC opcion
 function install_dependencies()
 {
-  printf "\n#######################################################################\n\n"
   i18n_display "Installing dependencies"
-  printf "\n#######################################################################\n\n"
 
-  # Display initial greeting
-  printf "\n#######################################################################\n\n"
-  i18n_display "Greeting"
+
 
   # Install all dependencies
-  printf "\n#######################################################################\n\n"
   i18n_display "Install dependencies"
-  printf "\n#######################################################################\n\n"
 
   if      [ $1 = "ASIC" ]; then
       echo  "asics"
@@ -199,9 +174,7 @@ function install_dependencies()
 deleteTempFiles ()
 {
   # Delete temp files
-  printf "\n#######################################################################\n\n"
   i18n_display "Delete temp files"
-  printf "\n#######################################################################\n\n"
   install=$(i18n_prompt "Confirm deletion")
   if [[ $install == C* ]]; then
     i18n_display "Confirmed action"
@@ -219,8 +192,8 @@ useOneOrLeaveOne()
     CORES=`nproc`
     if [ $CORES -ge 1 ]; then
         CORES=$((`nproc` - 1))
-        i18n_display "Using number of cores: "
-        echo $CORES
+#        i18n_display "Using number of cores: "
+#        echo $CORES
     fi
 }
 # End of Function Definition Section
@@ -230,9 +203,20 @@ useOneOrLeaveOne()
 
 
 # "Main" Section:
-#gettext is used for the translation
+# Logo
+clear
+banner=banner.txt
+
+#
 isGettextAvailable
 
+# Display initial greeting
+i18n_display "Greeting"
+sleep 1
+lolcat $banner
+i18n_display "Intro"
+i18n_display "Press any key to continue..."
+read -s -n 1 any_key
 #
 askSudoPrivileges
 
@@ -247,11 +231,13 @@ downloadCompileAndinstall iverilog $IVERILOG
 
 ##################################################
 # Install the ASIC flow:
+
 install_dependencies "ASIC" # build-essentials, gcc, etc
 downloadCompileAndinstall graywolf $GRAYWOLF
 downloadCompileAndinstall magic $MAGIC
 downloadCompileAndinstall qrouter $QROUTER
 downloadCompileAndinstall qflow $QFLOW
+downloadCompileAndinstall netgen $NETGEN
 downloadCompileAndinstall dflow-doc $DFLOWDOC
 #
 ##################################################
