@@ -60,7 +60,7 @@ downloadCompileAndinstall()
 #  Removes the .git "extension" if any
 #  SOURCEDIR=${SOURCEDIR%.git}
   SOURCEDIR=${SOURCE_REPO##*--init }
-  echo $SOURCEDR
+#  echo $SOURCEDR
 
   # Ask user to choose:
   install=$(i18n_prompt "Choose repositories, sources or skip")
@@ -94,7 +94,7 @@ downloadCompileAndinstall()
             echo "sudo make install";
                   sudo make install
             cd ../ ;;
-      * ) i18n_display "Skipped action";;
+      * ) echo;;#i18n_display "Skipped action";;
   esac
 } # End of downloadCompileAndinstall Function
 
@@ -135,11 +135,6 @@ function install_dependencies()
 {
   i18n_display "Installing dependencies"
 
-
-
-  # Install all dependencies
-  i18n_display "Install dependencies"
-
   if      [ $1 = "ASIC" ]; then
       echo  "asics"
   else if [ $1 = "FPGA" ]; then
@@ -154,7 +149,7 @@ function install_dependencies()
       i|I )  i18n_display "Confirmed action"
              echo $INSTALL_MISC
                   $INSTALL_MISC;;
-      s|S )  i18n_display "Skipped action";;
+      s|S )  echo;;#i18n_display "Skipped action";;
   esac
 
   # create a temporary installation folder
@@ -224,7 +219,6 @@ askSudoPrivileges
 useOneOrLeaveOne
 
 # Tools for the ASIC and FPGA flow:
-downloadCompileAndinstall iverilog $IVERILOG
 
 #GTKWAVE
 #YOSYS
@@ -233,10 +227,12 @@ downloadCompileAndinstall iverilog $IVERILOG
 # Install the ASIC flow:
 
 install_dependencies "ASIC" # build-essentials, gcc, etc
+downloadCompileAndinstall iverilog $IVERILOG
+downloadCompileAndinstall yosys $YOSYS
 downloadCompileAndinstall graywolf $GRAYWOLF
-downloadCompileAndinstall magic $MAGIC
 downloadCompileAndinstall qrouter $QROUTER
 downloadCompileAndinstall qflow $QFLOW
+downloadCompileAndinstall magic $MAGIC
 downloadCompileAndinstall netgen $NETGEN
 downloadCompileAndinstall dflow-doc $DFLOWDOC
 #
