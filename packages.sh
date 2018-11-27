@@ -22,8 +22,9 @@ NETGEN="git submodule update --init netgen-1.5"
 # Common tools for the ASIC and FPGA Flow
 IVERILOG="git submodule update --init iverilog"
 YOSYS="git submodule update --init yosys"
+OPENSTA="git submodule update --init opensta"
+#TODO:
 GTKWAVE="svn .. "
-
 # This sources are only for the FPGA Design Flow only:
 ICESTORM="git clone https://github.com/cliffordwolf/icestorm.git"
 ARACHNEPNR="git clone https://github.com/cseed/arachne-pnr.git"

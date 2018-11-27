@@ -22,3 +22,6 @@
 [submodule "netgen-1.5"]
 	path = netgen-1.5
 	url = git://opencircuitdesign.com/netgen-1.5
+[submodule "OpenSTA"]
+	path = OpenSTA
+	url = https://github.com/abk-openroad/OpenSTA.git

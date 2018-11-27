@@ -192,6 +192,15 @@ useOneOrLeaveOne()
     fi
 }
 # End of Function Definition Section
+
+
+catfarolero() {
+   if hash lolcat 2>/dev/null; then
+      lolcat "$@"
+   else
+      cat "$@"
+   fi
+        }
 ############################################################################
 ###########################################################################
 ############################################################################
@@ -208,7 +217,7 @@ isGettextAvailable
 # Display initial greeting
 i18n_display "Greeting"
 sleep 1
-lolcat $banner
+catfarolero $banner
 i18n_display "Intro"
 i18n_display "Press any key to continue..."
 read -s -n 1 any_key
