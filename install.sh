@@ -74,6 +74,12 @@ downloadCompileAndinstall()
                  echo "cd $SOURCEDIR"
                  cd $SOURCEDIR
 
+            ### This is needed for OpenSTA
+            if [ -e bootstrap ]; then
+                echo "./bootstrap"
+                      ./bootstrap
+            fi
+
             ### This is needed for iverilog
             if [ -e autoconf.sh ]; then
                 echo "sh autoconf.sh"
@@ -240,6 +246,7 @@ downloadCompileAndinstall iverilog $IVERILOG
 downloadCompileAndinstall yosys $YOSYS
 downloadCompileAndinstall graywolf $GRAYWOLF
 downloadCompileAndinstall qrouter $QROUTER
+downloadCompileAndinstall OpenSTA $OPENSTA
 downloadCompileAndinstall qflow $QFLOW
 downloadCompileAndinstall magic $MAGIC
 downloadCompileAndinstall netgen $NETGEN
