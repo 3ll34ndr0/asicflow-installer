@@ -25,3 +25,4 @@
 [submodule "qflow"]
 	path = qflow
 	url = git://opencircuitdesign.com/qflow
+	branch = qflow-1.4
