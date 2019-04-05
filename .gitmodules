@@ -1,9 +1,6 @@
 [submodule "graywolf"]
 	path = graywolf
 	url = https://github.com/rubund/graywolf.git
-[submodule "qflow-1.2"]
-	path = qflow-1.2
-	url = git://opencircuitdesign.com/qflow-1.2
 [submodule "magic-8.2"]
 	path = magic-8.2
 	url = git://opencircuitdesign.com/magic-8.2
@@ -25,3 +22,6 @@
 [submodule "OpenSTA"]
 	path = OpenSTA
 	url = https://github.com/abk-openroad/OpenSTA.git
+[submodule "qflow"]
+	path = qflow
+	url = git://opencircuitdesign.com/qflow
