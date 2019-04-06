@@ -15,7 +15,7 @@ FPGA_DEPS="python3 libftdi-dev"
 MAGIC="git submodule update --init magic-8.2"
 GRAYWOLF="git submodule update --init graywolf"
 QROUTER="git submodule update --init qrouter-1.4"
-QFLOW="git submodule update --init qflow-1.2"
+QFLOW="git submodule update --init qflow"
 DFLOWDOC="git submodule update --init dflow-doc"
 NETGEN="git submodule update --init netgen-1.5"
 
