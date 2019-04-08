@@ -50,7 +50,7 @@ downloadCompileAndinstall()
   i18n_display "$1" # TODO: Write a brief description in the .po file for every tool
   packageName=$1
 
-  #discard first parameter and keep the rest
+  #discard first parameter and keep the remaining
   shift
   SOURCE_REPO=$*
 
@@ -118,7 +118,7 @@ function isGettextAvailable ()
 function isInstalled ()
 {
   command -v $1 >/dev/null 2>&1 || { echo >&2 "Please Install
-                                        the gettext program before.
+                                        the $1 program before.
                                         Aborting.";
                                         exit 1;
                                          }
@@ -142,7 +142,7 @@ function install_dependencies()
   i18n_display "Installing dependencies"
 
   if      [ $1 = "ASIC" ]; then
-      echo  "asics"
+      echo  " "
   else if [ $1 = "FPGA" ]; then
       echo  "fpgas"
       INSTALL_MISC=$FPGA_DEPS:$INSTALL_MISC
@@ -158,10 +158,6 @@ function install_dependencies()
       s|S )  echo;;#i18n_display "Skipped action";;
   esac
 
-  # create a temporary installation folder
-  if [ ! -d $INSTALLTMP ]; then
-      mkdir $INSTALLTMP
-  fi
 } #End of install_dependencies
 
 
@@ -222,7 +218,7 @@ isGettextAvailable
 
 # Display initial greeting
 i18n_display "Greeting"
-sleep 1
+sleep 0.2
 catfarolero $banner
 i18n_display "Intro"
 i18n_display "Press any key to continue..."
@@ -247,9 +243,12 @@ downloadCompileAndinstall yosys $YOSYS
 downloadCompileAndinstall graywolf $GRAYWOLF
 downloadCompileAndinstall qrouter $QROUTER
 downloadCompileAndinstall OpenSTA $OPENSTA
-downloadCompileAndinstall qflow $QFLOW
 downloadCompileAndinstall magic $MAGIC
 downloadCompileAndinstall netgen $NETGEN
+# The order is important for qflow as
+# it will check what STA engine is installed, etc.
+downloadCompileAndinstall qflow $QFLOW
+# This project is useful to test the flow
 downloadCompileAndinstall dflow-doc $DFLOWDOC
 #
 ##################################################
