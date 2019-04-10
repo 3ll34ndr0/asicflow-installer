@@ -25,10 +25,11 @@ It is a command line, but we all love screenshots! Here is a little sample (don'
 
 ## Available software:
 * [Yosys](http://www.clifford.at/yosys/)
-* Qflow
+* [Qflow](http://opencircuitdesign.com/qflow/)
 * [OpenSTA](https://github.com/abk-openroad/OpenSTA)
-* Icarus Verilog
-* Magic
+* [Icarus Verilog](http://iverilog.icarus.com/)
+* [Magic](http://opencircuitdesign.com/magic/)
+
 
 
 [![asciicast](https://asciinema.org/a/240109.svg)](https://asciinema.org/a/240109?speed=3)
