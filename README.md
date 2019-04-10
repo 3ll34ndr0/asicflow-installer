@@ -24,7 +24,7 @@ It is a command line, but we all love screenshots! Here is a little sample (don'
 * It's open for new contributors (just fork it and make a merge request)
 
 ## Available software:
-* Yosys 
+* [Yosys](http://www.clifford.at/yosys/)
 * Qflow
 * Icarus Verilog
 * Magic
