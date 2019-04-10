@@ -26,6 +26,7 @@ It is a command line, but we all love screenshots! Here is a little sample (don'
 ## Available software:
 * [Yosys](http://www.clifford.at/yosys/)
 * Qflow
+* [OpenSTA](https://github.com/abk-openroad/OpenSTA)
 * Icarus Verilog
 * Magic
 
