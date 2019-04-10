@@ -22,4 +22,4 @@ It is a command line, but we all love screenshots! Here is a little sample (don'
 * It's a push and go tool 
 * Works on Debian and derivatives, but it's super easy to add new Distros. If you can't do it, just ask me.
 
-[![asciicast](https://asciinema.org/a/240109.svg)](https://asciinema.org/a/240109)
+[![asciicast](https://asciinema.org/a/240109.svg)](https://asciinema.org/a/240109?speed=3)
