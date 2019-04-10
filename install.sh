@@ -1,6 +1,5 @@
 #!/bin/bash
 #
-set -x
 # This script is based on:
 # D. Cuartielles installation script:
 # https://github.com/dcuartielles/open-fpga-install.git
