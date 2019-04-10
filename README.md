@@ -10,11 +10,16 @@ cd asicflow-installer
 bash install.sh
 ```
 
-###### Para ver la documentación original sobre los requerimientos del flujo, hacer click [aqui](http://opencircuitdesign.com/qflow/welcome.html#Components).
 
 ## Screenshots :
-It is a command line, so not much to show actually. But as we all love screenshots, here is a little sample:
+It is a command line, but we all love screenshots! Here is a little sample (don't worry, English and Portuguese version are also available):
 
 ![Welcome message (spanish)](/docs/welcome_es.png)
 
+## Features
 
+* Multi language (English, Spanish and Portuguese)
+* It's a push and go tool 
+* Works on Debian and derivatives, but it's super easy to add new Distros. If you can't do it, just ask me.
+
+[![asciicast](https://asciinema.org/a/240109.svg)](https://asciinema.org/a/240109)
