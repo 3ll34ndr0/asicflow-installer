@@ -19,7 +19,15 @@ It is a command line, but we all love screenshots! Here is a little sample (don'
 ## Features
 
 * Multi language (English, Spanish and Portuguese)
-* It's a push and go tool 
+* It's a push and go tool
 * Works on Debian and derivatives, but it's super easy to add new Distros. If you can't do it, just ask me.
+* It's open for new contributors (just fork it and make a merge request)
+
+## Available software:
+* Yosys 
+* Qflow
+* Icarus Verilog
+* Magic
+
 
 [![asciicast](https://asciinema.org/a/240109.svg)](https://asciinema.org/a/240109?speed=3)
