@@ -26,3 +26,6 @@
 	path = qflow
 	url = git://opencircuitdesign.com/qflow
 	branch = qflow-1.4
+[submodule "RePlAce"]
+	path = RePlAce
+	url = https://github.com/abk-openroad/RePlAce.git
